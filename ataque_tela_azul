@@ -1,7 +1,37 @@
-Sequência de comandos:
+# Sequência de comandos:
 -> pegar ip do alvo
 
-Ataque DoS por RDP
+Windows (CMD)
+:: 1) Ver seu IP e a rede (ex.: 192.168.1.10 / máscara 255.255.255.0)
+ipconfig
+
+:: 2) Varrer a rede (ajuste 192.168.1 para a sua rede)
+for /L %i in (1,1,254) do @ping -n 1 -w 100 192.168.1.%i >nul
+
+:: 3) Listar IPs e MACs encontrados
+arp -a
+Em um arquivo .bat, use %%i em vez de %i.
+
+Se souber o nome do computador:
+
+ping -4 NOME-DO-PC
+Kali Linux
+# 1) Ver seu IP e a rede (ex.: 192.168.1.10/24)
+ip -br a
+
+# 2) Descobrir máquinas ativas na rede (ajuste a faixa)
+sudo nmap -sn 192.168.1.0/24
+
+# Alternativa (ARP scan, rápido na LAN)
+sudo arp-scan --localnet
+
+# 3) Ver dispositivos já conhecidos na tabela ARP
+ip neigh
+Se souber o nome do computador:
+
+ping -c 1 NOME-DO-PC.local
+
+# Ataque DoS por RDP
  - kali:
     -> msfconsole
     -> search rdp

